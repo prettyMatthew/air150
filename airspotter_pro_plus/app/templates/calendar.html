@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<h1>캘린더</h1>
+<form method="post" class="card">
+  <input name="title" placeholder="제목">
+  <input name="airport" placeholder="공항">
+  <input name="aircraft_type" placeholder="기종">
+  <label>시작</label><input type="datetime-local" name="starts_at" required>
+  <label>종료</label><input type="datetime-local" name="ends_at">
+  <textarea name="note" placeholder="메모"></textarea>
+  <button>추가</button>
+</form>
+{% for event in events %}
+<div class="card"><strong>{{ event.title }}</strong><div>{{ event.airport }} · {{ event.aircraft_type }}</div><div class="small">{{ event.starts_at }} ~ {{ event.ends_at }}</div><div>{{ event.note }}</div></div>
+{% endfor %}
+{% endblock %}

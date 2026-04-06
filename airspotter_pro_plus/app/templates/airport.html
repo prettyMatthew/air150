@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>{{ code }} 공항</h1><div class="small">오늘 업로드 {{ stats.today_uploads }}개 · 현재 활동 {{ stats.active_chatters }}명 · 총 영상 {{ stats.total_videos }}개</div></div>
+<div class="grid">
+  <div>
+    {% for video in videos %}<div class="card"><a href="{{ url_for('videos.detail', video_id=video.id) }}"><strong>{{ video.title }}</strong></a><div class="small">{{ video.aircraft_type }} · {{ video.airline }}</div></div>{% endfor %}
+  </div>
+  <div class="card">
+    <h2>실시간 채팅</h2>
+    <div id="messages" class="stack">{% for chat in chats|reverse %}<div class="card"><strong>{{ chat.user.username }}</strong><div>{{ chat.body }}</div></div>{% endfor %}</div>
+    {% if current_user.is_authenticated %}
+    <div class="row" style="margin-top:12px">
+      <input id="chatInput" placeholder="지금 인천 33L 접근 좋음">
+      <button onclick="sendAirportMessage()">전송</button>
+    </div>
+    {% else %}<div class="small">로그인 후 채팅할 수 있습니다.</div>{% endif %}
+  </div>
+</div>
+<script>
+const socket = io();
+socket.emit('join_airport', {airport: '{{ code }}'});
+socket.on('airport_message', data => { if (data.airport !== '{{ code }}') return; const box=document.getElementById('messages'); const el=document.createElement('div'); el.className='card'; el.innerHTML=`<strong>${data.user}</strong><div>${data.body}</div>`; box.appendChild(el); });
+socket.on('system', data => { const box=document.getElementById('messages'); if (!box) return; const el=document.createElement('div'); el.className='small'; el.textContent=data.message; box.appendChild(el); });
+function sendAirportMessage(){ const input=document.getElementById('chatInput'); if(!input || !input.value.trim()) return; socket.emit('airport_message', {airport:'{{ code }}', body: input.value}); input.value=''; }
+</script>
+{% endblock %}

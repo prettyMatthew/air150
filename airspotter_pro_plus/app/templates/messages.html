@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<h1>DM</h1>
+<form method="post" class="card">
+  <input name="recipient" placeholder="받는 사용자명">
+  <textarea name="body" placeholder="메시지"></textarea>
+  <button>전송</button>
+</form>
+{% for dm in inbox %}
+<div class="card">
+  <div><strong>{{ dm.sender.username }}</strong> → <strong>{{ dm.recipient.username }}</strong></div>
+  <div>{{ dm.body }}</div>
+  <div class="small">{{ dm.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+</div>
+{% endfor %}
+{% endblock %}

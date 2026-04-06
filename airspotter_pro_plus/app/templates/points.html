@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<h1>스포팅 포인트</h1>
+<form method="post" class="card">
+  <input name="airport" placeholder="공항">
+  <input name="title" placeholder="포인트 이름">
+  <textarea name="location_note" placeholder="위치 설명"></textarea>
+  <input name="best_time" placeholder="추천 시간대">
+  <input name="runway_view" placeholder="보이는 활주로">
+  <textarea name="tips" placeholder="팁"></textarea>
+  <button>등록</button>
+</form>
+{% for row in rows %}
+<div class="card"><strong>{{ row.airport }} · {{ row.title }}</strong><div>{{ row.location_note }}</div><div class="small">{{ row.best_time }} / {{ row.runway_view }} / {{ row.tips }}</div></div>
+{% endfor %}
+{% endblock %}

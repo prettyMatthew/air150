@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<h1>내 통계</h1>
+<div class="card">총 업로드 {{ videos|length }}개</div>
+<div class="grid">
+  <div class="card"><h3>기종별</h3>{% for k,v in aircraft_counter.items() %}<div>{{ k }}: {{ v }}</div>{% endfor %}</div>
+  <div class="card"><h3>공항별</h3>{% for k,v in airport_counter.items() %}<div>{{ k }}: {{ v }}</div>{% endfor %}</div>
+  <div class="card"><h3>항공사별</h3>{% for k,v in airline_counter.items() %}<div>{{ k }}: {{ v }}</div>{% endfor %}</div>
+</div>
+{% endblock %}

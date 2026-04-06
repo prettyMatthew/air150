@@ -1,0 +1,44 @@
+{% extends 'base.html' %}{% block content %}
+<h1>운영 대시보드</h1>
+<div class="grid tight">
+  <div class="card"><strong>유저</strong><div>{{ user_count }}</div></div>
+  <div class="card"><strong>영상</strong><div>{{ video_count }}</div></div>
+  <div class="card"><strong>열린 신고</strong><div>{{ report_count }}</div></div>
+  <div class="card"><strong>미확인 알림</strong><div>{{ unread_notifications }}</div></div>
+</div>
+
+<div class="card">
+  <h2>신고 목록</h2>
+  {% for report in open_reports %}
+    <div class="card">
+      <div><strong>#{{ report.id }}</strong> / {{ report.reason }}</div>
+      <div class="small">신고자 {{ report.reporter.username }} · 대상 영상 {{ report.video.title if report.video else '삭제됨' }}</div>
+      <div class="row">
+        <form method="post" action="{{ url_for('admin_bp.close_report', report_id=report.id) }}"><button class="secondary">종결</button></form>
+        <form method="post" action="{{ url_for('admin_bp.delete_reported_video', report_id=report.id) }}"><button class="danger">영상 삭제</button></form>
+      </div>
+    </div>
+  {% else %}<div class="card">열린 신고가 없습니다.</div>{% endfor %}
+</div>
+
+<div class="card">
+  <h2>사용자 관리</h2>
+  {% for user in active_users %}
+    <div class="card">
+      <div class="split"><strong>{{ user.username }}</strong><span class="pill">{{ 'ADMIN' if user.is_admin else ('ACTIVE' if user.is_active_user else 'SUSPENDED') }}</span></div>
+      <div class="small">{{ user.email }}</div>
+      {% if not user.is_admin %}
+        {% if user.is_active_user %}
+        <form method="post" action="{{ url_for('admin_bp.suspend_user', user_id=user.id) }}">
+          <input name="reason" placeholder="정지 사유">
+          <button class="danger">유저 정지</button>
+        </form>
+        {% else %}
+        <div class="small">정지 사유: {{ user.suspension_reason }}</div>
+        <form method="post" action="{{ url_for('admin_bp.unsuspend_user', user_id=user.id) }}"><button>정지 해제</button></form>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>랭킹</h1>
+{% for user in users %}
+<div class="card">{{ loop.index }}위 · <a href="{{ url_for('main.profile', username=user.username) }}">{{ user.username }}</a> · XP {{ user.xp }} · Lv {{ user.level }}</div>
+{% endfor %}
+{% endblock %}

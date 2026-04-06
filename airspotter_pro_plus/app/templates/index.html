@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}
+<div class="hero">
+  <div class="pagehead"><h1>항공 스포팅을 기록하고, 공유하고, 경쟁하세요</h1><div class="small">영상 · 로그북 · 실시간 커뮤니티 · 미션 · 랭킹</div></div>
+  <div class="row">
+    <a class="btn" href="{{ url_for('videos.upload') }}">영상 업로드</a>
+    <a class="btn secondary" href="{{ url_for('main.leaderboard') }}">랭킹 보기</a>
+  </div>
+</div>
+<h2>최신 영상</h2><div class="grid">{% for video in latest_videos %}<div class="card"><a href="{{ url_for('videos.detail', video_id=video.id) }}"><strong>{{ video.title }}</strong></a><div class="small">{{ video.airport }} · {{ video.aircraft_type }} · 좋아요 {{ video.likes_count }}</div></div>{% endfor %}</div>
+<h2>인기 영상</h2><div class="grid">{% for video in popular_videos %}<div class="card"><a href="{{ url_for('videos.detail', video_id=video.id) }}"><strong>{{ video.title }}</strong></a><div class="small">조회 {{ video.views }} · 희귀도 {{ video.rarity }}</div></div>{% endfor %}</div>
+<h2>추천</h2><div class="grid">{% for video in recommended %}<div class="card"><a href="{{ url_for('videos.detail', video_id=video.id) }}"><strong>{{ video.title }}</strong></a><div class="small">{{ video.airline }} · {{ video.airport }}</div></div>{% endfor %}</div>
+<h2>실시간 SNS</h2><div class="grid">{% for post in latest_posts %}<div class="card"><strong>@{{ post.user.username }}</strong><div>{{ post.body }}</div><div class="small">{{ post.airport }}</div></div>{% endfor %}</div>
+{% endblock %}

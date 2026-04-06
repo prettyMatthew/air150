@@ -1,0 +1,38 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ crew.name }}</h1>
+<div class="card">{{ crew.description }}</div>
+<form method="post"><button>{% if current_user in crew.members %}가입됨{% else %}크루 가입{% endif %}</button></form>
+<div class="card">
+  <h2>멤버</h2>
+  {% for member in crew.members %}<div>{{ member.username }}</div>{% endfor %}
+</div>
+<div class="card">
+  <h2>실시간 크루 채팅</h2>
+  <div id="crew-messages">
+    {% for chat in crew.chats %}
+      <div><strong>{{ chat.user.username }}</strong>: {{ chat.body }}</div>
+    {% endfor %}
+  </div>
+  <form id="crew-chat-form">
+    <input id="crew-chat-input" placeholder="크루 메시지">
+    <button>전송</button>
+  </form>
+</div>
+<script>
+const socket = io();
+socket.emit('join_crew', {crew_id: {{ crew.id }}});
+socket.on('crew_message', data => {
+  if (data.crew_id !== {{ crew.id }}) return;
+  const box = document.getElementById('crew-messages');
+  const div = document.createElement('div');
+  div.innerHTML = '<strong>' + data.user + '</strong>: ' + data.body;
+  box.appendChild(div);
+});
+document.getElementById('crew-chat-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const input = document.getElementById('crew-chat-input');
+  socket.emit('crew_message', {crew_id: {{ crew.id }}, body: input.value});
+  input.value = '';
+});
+</script>
+{% endblock %}

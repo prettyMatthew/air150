@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>알림</h1><form method="post" action="{{ url_for('main.notifications_read_all') }}"><button class="secondary">모두 읽음 처리</button></form></div>
+{% for item in notifications %}
+<div class="card">
+  <div class="split"><strong>{{ item.title }}</strong><span class="pill">{{ item.kind }}</span></div>
+  <div>{{ item.body }}</div>
+  <div class="small">{{ item.created_at.strftime('%Y-%m-%d %H:%M') }} · {{ '읽음' if item.is_read else '안읽음' }}</div>
+  <form method="post" action="{{ url_for('main.notifications_read', notification_id=item.id) }}">
+    <button>{{ '열기' if item.target_url else '읽음 처리' }}</button>
+  </form>
+</div>
+{% else %}
+<div class="card">알림이 없습니다.</div>
+{% endfor %}
+{% endblock %}

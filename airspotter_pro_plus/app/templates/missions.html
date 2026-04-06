@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}
+<h1>미션</h1>
+{% for mission in missions %}
+<div class="card">
+  <strong>{{ mission.title }}</strong>
+  <div>{{ mission.description }}</div>
+  <div class="small">보상 XP {{ mission.xp_reward }} · 상태: {{ '완료' if progress.get(mission.id) and progress.get(mission.id).completed else '진행중' }}</div>
+</div>
+{% endfor %}
+{% endblock %}

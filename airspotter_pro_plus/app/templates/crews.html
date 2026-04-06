@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<h1>크루</h1>
+<form method="post" class="card">
+  <input name="name" placeholder="크루 이름">
+  <textarea name="description" placeholder="설명"></textarea>
+  <button>생성</button>
+</form>
+{% for crew in crews %}
+<div class="card"><a href="{{ url_for('main.crew_detail', crew_id=crew.id) }}">{{ crew.name }}</a><div>{{ crew.description }}</div><div class="small">멤버 {{ crew.members|length }}명</div></div>
+{% endfor %}
+{% endblock %}

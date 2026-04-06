@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><h1>회원가입</h1><div class="small">가입 즉시 업로드, 채팅, DM 등 모든 기능을 사용할 수 있습니다.</div></div>
+<form method="post" class="card">
+  <input name="username" placeholder="아이디">
+  <input name="email" type="email" placeholder="이메일">
+  <input name="password" type="password" placeholder="비밀번호">
+  <button type="submit">가입</button>
+</form>
+{% endblock %}

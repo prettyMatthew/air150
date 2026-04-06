@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<h1>도감</h1>
+<div class="grid">
+  <div class="card"><h2>기종 수집</h2>{% for name,count in aircraft %}<div>{{ name }}: {{ count }}</div>{% endfor %}</div>
+  <div class="card"><h2>항공사 수집</h2>{% for name,count in airlines %}<div>{{ name }}: {{ count }}</div>{% endfor %}</div>
+  <div class="card"><h2>도색 수집</h2>{% for name,count in liveries %}<div>{{ name }}: {{ count }}</div>{% endfor %}</div>
+</div>
+{% endblock %}

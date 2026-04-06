@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block content %}
+<h1>영상 수정</h1>
+<form method="post" enctype="multipart/form-data">
+  <input name="title" value="{{ video.title }}">
+  <textarea name="description">{{ video.description }}</textarea>
+  <div class="grid">
+    <div><input name="airport" value="{{ video.airport }}"></div>
+    <div><input name="runway" value="{{ video.runway }}"></div>
+    <div><input name="aircraft_type" value="{{ video.aircraft_type }}"></div>
+    <div><input name="airline" value="{{ video.airline }}"></div>
+    <div><input name="registration" value="{{ video.registration }}"></div>
+    <div><input name="livery" value="{{ video.livery }}"></div>
+    <div><input name="spotting_time" value="{{ video.spotting_time }}"></div>
+    <div><input name="tags" value="{{ video.tags }}"></div>
+  </div>
+  <label>새 썸네일</label><input type="file" name="thumbnail">
+  <label><input type="checkbox" name="slow_motion" {% if video.slow_motion %}checked{% endif %}> 슬로우모션</label>
+  <label><input type="checkbox" name="landing_highlight" {% if video.landing_highlight %}checked{% endif %}> 착륙 하이라이트</label>
+  <label><input type="checkbox" name="engine_sound_highlight" {% if video.engine_sound_highlight %}checked{% endif %}> 엔진 사운드 하이라이트</label>
+  <button>저장</button>
+</form>
+{% endblock %}

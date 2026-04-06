@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>희귀도 컬렉션</h1>
+{% for video in videos %}
+<div class="card"><a href="{{ url_for('videos.detail', video_id=video.id) }}">{{ video.title }}</a><div>{{ video.rarity }}</div></div>
+{% endfor %}
+{% endblock %}

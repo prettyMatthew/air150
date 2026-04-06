@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block content %}
+<h1>영상 업로드</h1>
+<form method="post" enctype="multipart/form-data">
+  <label>영상 파일</label><input type="file" name="video" required>
+  <label>썸네일</label><input type="file" name="thumbnail">
+  <input name="title" placeholder="제목 비우면 자동 생성">
+  <textarea name="description" placeholder="설명"></textarea>
+  <div class="grid">
+    <div><input name="airport" placeholder="공항 코드 예: ICN" required></div>
+    <div><input name="runway" placeholder="활주로 예: RWY33L"></div>
+    <div><input name="aircraft_type" placeholder="기종 예: B737"></div>
+    <div><input name="airline" placeholder="항공사"></div>
+    <div><input name="registration" placeholder="등록번호"></div>
+    <div><input name="livery" placeholder="도색"></div>
+    <div><input name="spotting_time" placeholder="촬영시간"></div>
+    <div><input name="tags" placeholder="태그"></div>
+  </div>
+  <label><input type="checkbox" name="slow_motion"> 슬로우모션</label>
+  <label><input type="checkbox" name="landing_highlight"> 착륙 하이라이트</label>
+  <label><input type="checkbox" name="engine_sound_highlight"> 엔진 사운드 하이라이트</label>
+  <button type="submit">업로드</button>
+</form>
+{% endblock %}

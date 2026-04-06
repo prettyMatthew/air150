@@ -1,0 +1,48 @@
+{% extends 'base.html' %}{% block content %}
+<div class="card">
+  <h1>{{ video.title }}</h1>
+  <div>{{ video.airport }} · {{ video.runway }} · {{ video.aircraft_type }} · {{ video.airline }}</div>
+  <div class="small">희귀도: {{ video.rarity }} / 조회 {{ video.views }} / 좋아요 {{ video.likes_count }} / 댓글 {{ video.comments_count }}</div>
+  {% if video.thumbnail %}<img class="thumb" src="{{ media_url(video.thumbnail) }}" alt="thumbnail">{% endif %}
+  {% if video.filename %}<video controls preload="metadata" src="{{ media_url(video.filename) }}"></video>{% endif %}
+  <p>{{ video.description }}</p>
+  <div class="small">업로더: <a href="{{ url_for('main.profile', username=video.user.username) }}">{{ video.user.username }}</a></div>
+  {% if current_user.is_authenticated %}
+  <div class="row" style="margin-top:10px;">
+    <form method="post" action="{{ url_for('videos.like', video_id=video.id) }}"><button>{{ '좋아요 취소' if user_liked else '좋아요' }}</button></form>
+    {% if current_user.id == video.user_id or current_user.is_admin %}<a class="btn secondary" href="{{ url_for('videos.edit', video_id=video.id) }}">수정</a>
+    <form method="post" action="{{ url_for('videos.delete', video_id=video.id) }}" onsubmit="return confirm('정말 삭제할까요?');"><button class="danger">삭제</button></form>{% endif %}
+  </div>
+  <form method="post" action="{{ url_for('videos.report', video_id=video.id) }}" style="margin-top:12px;">
+    <input name="reason" placeholder="신고 사유">
+    <button class="secondary">신고</button>
+  </form>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>댓글</h2>
+  {% if current_user.is_authenticated %}
+  <form method="post">
+    <textarea name="body" placeholder="댓글 작성"></textarea>
+    <button>댓글 등록</button>
+  </form>
+  {% endif %}
+  {% for comment in video.comments|sort(attribute='created_at', reverse=True) %}
+    <div class="card">
+      <strong>{{ comment.user.username }}</strong>
+      <div>{{ comment.body }}</div>
+      <div class="small">{{ comment.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+      {% if current_user.is_authenticated and (current_user.id == comment.user_id or current_user.is_admin) %}
+      <form method="post" action="{{ url_for('videos.comment_edit', video_id=video.id, comment_id=comment.id) }}">
+        <textarea name="body">{{ comment.body }}</textarea>
+        <button class="secondary">댓글 수정</button>
+      </form>
+      <form method="post" action="{{ url_for('videos.comment_delete', video_id=video.id, comment_id=comment.id) }}" onsubmit="return confirm('댓글을 삭제할까요?');">
+        <button class="danger">댓글 삭제</button>
+      </form>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

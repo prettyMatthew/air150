@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block content %}
+<h1>짧은 SNS</h1>
+<form method="post" class="card">
+  <input name="airport" placeholder="공항">
+  <textarea name="body" placeholder="짧은 글"></textarea>
+  <button>게시</button>
+</form>
+{% for post in posts %}
+<div class="card">
+  <strong>@{{ post.user.username }}</strong>
+  <div>{{ post.body }}</div>
+  <div class="small">{{ post.airport }} · 좋아요 {{ post.likes }}</div>
+  {% if current_user.is_authenticated and (current_user.id == post.user_id or current_user.is_admin) %}
+  <form method="post" action="{{ url_for('main.social_edit', post_id=post.id) }}">
+    <input name="airport" value="{{ post.airport }}">
+    <input name="body" value="{{ post.body }}">
+    <button>수정</button>
+  </form>
+  <form method="post" action="{{ url_for('main.social_delete', post_id=post.id) }}"><button>삭제</button></form>
+  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}
